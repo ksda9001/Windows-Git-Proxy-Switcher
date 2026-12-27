@@ -6,6 +6,16 @@
 
 ---
 
+
+## 第一次安全切换（仅当前用户的 Git）
+
+1. 执行任一批处理前，记录 `git config --global --get http.proxy` 和 `git config --global --get https.proxy` 的原值。没有返回内容通常表示该键未设置。
+2. 把脚本中的 `PROXY_URL` 改成自己控制的本地代理地址，下面的工具端口示例不是统一默认值。
+3. 执行脚本后重复两个只读查询：原 HTTP 键不存在时，两个全局值应设置为选定地址；原 HTTP 键存在时，两者应被移除。脚本只检测 HTTP 全局键，不检查所有 Git 配置和环境变量。
+4. 如果原来有不同的自定义代理值，按事先记录准确恢复，而不是以为再切换一次就能恢复原配置。
+
+**排查：** 如果 Git 仍然走意外线路，可运行 `git config --show-origin --get-all http.proxy` 及对应 HTTPS 查询定位其他配置来源，并核查本地代理服务是否实际运行。提交问题时不要泄露 URL 中的凭据。
+
 ## 使用前须知
 
 需要 Windows 和命令行可访问的 Git。脚本会读取并修改当前用户的 `git config --global http.proxy` 与 `https.proxy`，并不会启动代理软件，也不会修改系统代理。它不会备份此前不同的代理值，切换前请先记录自己的设置；如需验证结果，可运行 `git config --global --get http.proxy` 与 `git config --global --get https.proxy`。

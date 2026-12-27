@@ -4,6 +4,16 @@ English | [简体中文](README.md)
 
 Toggle the current Windows user's global Git proxy settings in one step. It checks `http.proxy`, sets both HTTP and HTTPS proxy values when off, and removes both global values when on. It does not launch a proxy service or change the Windows system proxy.
 
+
+## A safe first toggle (current user's Git only)
+
+1. Before running either batch script, record the output of `git config --global --get http.proxy` and `git config --global --get https.proxy`. A blank result normally means that particular key is unset.
+2. Configure `PROXY_URL` in the script using the local proxy address you control; the example addresses below are not universal defaults.
+3. Run the batch script and repeat both read-only queries. If the HTTP key was absent, both global values should be set to the chosen address; if present, both should be removed. The script checks the HTTP key, not all possible Git or environment configuration.
+4. If an existing customized proxy configuration was removed, restore the exact values you recorded, rather than assuming toggling again recovers them.
+
+**Troubleshooting:** if Git still routes unexpectedly, use `git config --show-origin --get-all http.proxy` and the equivalent HTTPS query to inspect other configuration scopes; check the actual proxy service is running. Do not disclose credential-bearing URLs when reporting results.
+
 ## Requirements and use
 
 - Windows with Git available on PATH.
