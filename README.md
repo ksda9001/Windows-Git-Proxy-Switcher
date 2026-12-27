@@ -1,8 +1,16 @@
 # 🚀 Windows Git Proxy Switcher (Git 代理一键开关)
 
+简体中文 | [English](README.en.md)
+
 一个简单、高效的 Windows 批处理与 PowerShell 脚本，用于**一键开启/关闭 Git 全局代理**。自动识别当前代理状态并进行切换，无须手动频繁运行 `git config` 命令。
 
 ---
+
+## 使用前须知
+
+需要 Windows 和命令行可访问的 Git。脚本会读取并修改当前用户的 `git config --global http.proxy` 与 `https.proxy`，并不会启动代理软件，也不会修改系统代理。它不会备份此前不同的代理值，切换前请先记录自己的设置；如需验证结果，可运行 `git config --global --get http.proxy` 与 `git config --global --get https.proxy`。
+
+仓库提供的两个 `.bat` 脚本目前都含中文；英文脚本示例可见下方。端口仅为参考，以自己的代理工具配置为准。
 
 ## ✨ 特性 (Features)
 
